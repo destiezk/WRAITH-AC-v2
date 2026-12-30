@@ -16,20 +16,23 @@
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  C["WRAITH-AC v2 Client<br/>(C++17 · Dear ImGui + DX11 · ONNX)"]
-  G["gta_sa.exe<br/>(External Scanners)"]
-  API["PHP API Backend<br/>(api/api.php)"]
-  DB[("MySQL Database<br/>users · ac_sessions · ac_nonces")]
-  SAMP["SA-MP Game Server<br/>(POST ?action=validate_ac)"]
-  D["Discord Webhooks<br/>(detection · debug · dump · v2)"]
-
-  C -.->|"DLL / Memory / Process / Thread scan"| G
-  C -->|"HTTPS (WinINet + HMAC-SHA256)<br/>ac_login · heartbeat · send_webhook · check_update"| API
-  API <--> DB
-  SAMP -->|"Check active heartbeat (< 45s)"| API
-  API -->|"Server-side relay<br/>(URLs hidden from client)"| D
+```text
+┌───────────────────────────┐  HTTPS (WinINet + HMAC-SHA256)
+│    WRAITH-AC v2 Client    │ ──────────────────────────────┐
+│ C++17 · ImGui+DX11 · ONNX │  ac_login · heartbeat · relay │
+└─────────────┬─────────────┘                               ▼
+              │ External DLL, Memory,          ┌────────────────────────┐
+              │ Process & Thread scan          │    PHP API Backend     │
+              ▼                                │     (api/api.php)      │
+┌───────────────────────────┐                  └────┬────────┬────────┬─┘
+│        gta_sa.exe         │                       ▲        │        │
+└───────────────────────────┘                       │        │        │ Server-side relay
+                                                    │        ▼        ▼ (URLs hidden)
+                                   ┌────────────────┴───┐  ┌────────────┐ ┌──────────────────┐
+                                   │ SA-MP Game Server  │  │   MySQL    │ │ Discord Webhooks │
+                                   │ ?action=validate_ac│  │ ac_sessions│ │ detection · v2   │
+                                   │ (heartbeat < 45s)  │  │  ac_nonces │ │  debug · dump    │
+                                   └────────────────────┘  └────────────┘ └──────────────────┘
 ```
 
 ---
