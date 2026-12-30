@@ -1,0 +1,5 @@
+// resource.rc
+#include "resource.h"
+
+IDR_AI_MODEL RCDATA "dll_detector.onnx"
+IDI_ICON1 ICON "w-ac-logo.ico"
