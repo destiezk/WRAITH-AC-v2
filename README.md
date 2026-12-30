@@ -5,6 +5,10 @@
 ![ONNX Runtime](https://img.shields.io/badge/ML-ONNX%20Runtime-005CED?logo=onnx&logoColor=white)
 ![PHP](https://img.shields.io/badge/Backend-PHP%20%2B%20MySQL-777BB4?logo=php&logoColor=white)
 ![Game](https://img.shields.io/badge/Game-GTA%3ASA%20%2F%20SA--MP-F59E0B)
+![Status](https://img.shields.io/badge/Status-Unmaintained-64748B)
+
+> [!NOTE]
+> **Project Status — Unmaintained:** This project is no longer actively maintained as I have left SA-MP — the game got boring and wasn't worth maintaining tools for anymore. While active, however, it proved very successful in production: running smoothly across **~500 users** and catching **100+ cheaters during live matches**.
 
 **WRAITH-AC v2** (`2.0.0`) is a standalone Windows C++17 anti-cheat client and authenticated PHP/MySQL API backend for **GTA: San Andreas Multiplayer (SA-MP)**. Unlike v1 (injected `.asi`), v2 runs as a standalone **Dear ImGui + DirectX 11** desktop application with system tray support, external process/memory/DLL scanning, an embedded **ONNX machine learning** classifier, server-side session verification, and an **HMAC-SHA256** signed Discord webhook relay.
 
